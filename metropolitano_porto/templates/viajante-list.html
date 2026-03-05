@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Viajantes{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <table> 
+  <tr>
+    <th><b>Nome</b></th>
+    <th><b>PData_de_Validade</b></th>
+    <th><b>PPreco</b></th>
+    <th><b>PN_de_Passe</b></th>
+   </tr>
+   
+  {% for viajante in viajantes %}
+    <tr>
+      <td><a href="/viajantes/{{ viajante.ID }}">{{ viajante.Nome }}</a></td>
+      <td>{{  viajante.PData_de_Validade }}</td>
+      <td>{{  viajante.PPreco }}</td>
+      <td>{{  viajante.PN_de_Passe }}</td>
+    </tr>
+  {% endfor %}
+  </table>
+{% endblock %}

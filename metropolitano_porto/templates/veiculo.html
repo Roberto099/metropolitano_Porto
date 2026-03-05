@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}{{ veiculo.ID_V }} {% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <h2>Veiculo info</h2>
+  <p>
+    <b>N_de_carruagens: </b>{{ veiculo.N_de_carruagens }}
+  </p>
+  <p>
+    <b>capacidade: </b>{{ veiculo.capacidade }}
+</p>
+<p>
+  <b>Linha: </b><ul>
+  {% for l  in linhas %}      
+    <li><a href="/linhas/{{ l.N_da_linha }}">{{l.N_da_linha }}</a></li>
+  {% endfor %}
+</ul></p>
+<p>
+    <b>Paragens: </b><ul>
+    {% for p  in paragens %}      
+      <li><a href="/paragens/{{ p.Nome_P }}">{{p.Nome_P }}</a></li>
+    {% endfor %}
+  </ul></p>
+<p>
+  <b>Para: </b><ul>
+  {% for pa  in para %}      
+    <li>{{pa.Horario }} {{pa.Nome_P }}</li>
+  {% endfor %}
+</ul></p>
+
+{% endblock %}

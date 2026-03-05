@@ -1,0 +1,23 @@
+{% block header %}
+  <h1>{% block title %}veiculos{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <table> 
+  <tr>
+    <th><b>ID_V</b></th>
+    <th><b>N_da_linha</b></th>
+    <th><b>N_de_carruagens</b></th>
+    <th><b>capacidade</b></th>
+   </tr>
+
+  {% for veiculo in veiculos %}
+    <tr>
+      <td><a href="/veiculos/{{ veiculo.ID_V }}">{{veiculo.ID_V}}</a></td>
+      <td>{{ veiculo.N_da_linha}}</td>
+      <td>{{ veiculo.N_de_carruagens}}</td>
+      <td>{{ veiculo.capacidade }}</td>
+    </tr>
+  {% endfor %}
+  </table>
+{% endblock %}

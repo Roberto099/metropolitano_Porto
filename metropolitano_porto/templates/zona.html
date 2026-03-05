@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}{{ zona.Nome_Z }} {% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <h2>Zona info</h2>
+  <p>
+    <b>Area: </b>{{ zona.Area }}
+  </p>
+  <p>
+    <b>Viajantes: </b><ul>
+    {% for v in viajantes %}      
+      <li><a href="/viajantes/{{ v.ID }}">{{ v.Nome }}</a></li>
+    {% endfor %}
+    </ul>
+  </p>
+  <p>
+    <b>Paragens: </b><ul>
+    {% for p in paragens %}      
+      <li><a href="/paragens/{{ p.Nome_P }}">{{ p.Nome_P }}</a></li>
+    {% endfor %}
+  </ul></p>
+  <p>
+    <b>Linhas: </b><ul>
+    {% for l in linhas %}      
+      <li><a href="/linhas/{{ l.N_da_linha }}">{{ l.N_da_linha }}</a></li>
+    {% endfor %}
+  </ul></p>
+  <p>
+    <b>Concelhos: </b><ul>
+        {% for c in concelhos %}      
+          <li>{{ c.Concelho }}</li>
+        {% endfor %}
+      </ul></p>
+  
+{% endblock %}

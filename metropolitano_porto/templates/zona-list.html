@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Zonas{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <table> 
+  <tr>
+    <th><b>Nome_Z</b></th>
+    <th><b>Area</b></th>
+   </tr>
+   
+  {% for zona in zonas %}
+    <tr>
+      <td><a href="/zonas/{{ zona.Nome_Z }}">{{zona.Nome_Z}}</a></td>
+      <td>{{ zona.Area }}</td>
+    </tr>
+  {% endfor %}
+  </table>
+{% endblock %}

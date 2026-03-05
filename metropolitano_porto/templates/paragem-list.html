@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Paragens{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <table> 
+  <tr>
+    <th><b>Nome_P</b></th>
+    <th><b>Nome_Z</b></th>
+   </tr>
+   
+{% for paragem in paragens %}
+  <tr>
+    <td><a href="/paragens/{{ paragem.Nome_P }}">{{paragem.Nome_P }}</a></td>
+    <td>{{ paragem.Nome_Z}}</td>
+  </tr>
+{% endfor %}
+</table>
+{% endblock %}

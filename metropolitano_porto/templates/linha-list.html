@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Linhas{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <table> 
+  <tr>
+    <th><b>N_da_linha</b></th>
+    <th><b>Nome_L</b></th>
+    <th><b>Cor</b></th>
+    <th><b>Horario</b></th>
+    <th><b>Extensao_da_linha</b></th>
+    <th><b>N_de_estacoes</b></th>
+   </tr>
+   
+  {% for linha in linhas %}
+    <tr>
+      <td><a href="/linhas/{{ linha.N_da_linha }}">{{linha.N_da_linha }}</a></td>
+      <td>{{ linha.Nome_L }}</td>
+      <td>{{ linha.Cor }}</td>
+      <td>{{ linha.Horario }}</td>
+      <td>{{ linha.Extensao_da_linha }}</td>
+      <td>{{ linha.N_de_estacoes }}</td>
+    </tr>
+  {% endfor %}
+  </table>
+{% endblock %}

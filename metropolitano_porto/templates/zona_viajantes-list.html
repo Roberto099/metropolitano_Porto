@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Viajantes por zona{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <table> 
+   
+  {% for zona in zonas %}
+    <tr>
+      <td><a href="/zonas/{{ zona.Nome_Z }}">{{zona.Nome_Z}}</a></td>
+      <td>{{ zona.QV }}</td>
+    </tr>
+  {% endfor %}
+  </table>
+{% endblock %}

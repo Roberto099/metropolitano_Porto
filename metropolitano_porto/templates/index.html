@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}MetroDoPorto database {% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+<h2>About</h2>
+<p>Esta aplicação serve para analisar e visualizar o funcionamento do metro do Porto. 
+Usamos para isso as seguintes aplicações 
+<a href="https://pymysql.readthedocs.io/">PyMySQL</a>,
+<a href="https://flask.palletsprojects.com">Flask</a>, and
+<a href="https://jinja.palletsprojects.com">Jinja</a>.
+</p>
+
+<h2>Algumas estatisticas</h2>
+<table>
+<tr>
+  <th>Identidades</th>
+  <th>Count</th>
+</tr>
+<tr>
+  <td>Viajantes</td>
+  <td>{{ stats.viajantes }}</td>
+</tr>
+<tr>
+  <td>Zonas</td>
+  <td>{{ stats.zonas }}</td>
+</tr>
+<tr>
+  <td>Paragens</td>
+  <td>{{ stats.paragens }}</td>
+</tr>
+<tr>
+    <td>Linhas</td>
+    <td>{{ stats.linhas }}</td>
+</tr>
+<tr>
+    <td>Veiculos</td>
+    <td>{{ stats.veiculos }}</td>
+</tr>
+
+</table>
+
+
+<h2>Exemplo de funcionalidades</h2>
+
+<h3>Viajantes</h3>
+<p>
+   <a href="/viajantes">List all</a>
+</p>
+<p>Get viajante info:
+<form name="vid" action="javascript:window.open('/viajantes/'+document.forms['vid'].elements['id'].value,'_self')">
+   Viajante Id:<input value="159312418ZX9" name="id" type="string" min="12"/><input type="submit" value="get"/>
+</form>
+</p>
+  
+<p>Search by name:
+<form name="vsearch" action="javascript:window.open('/viajantes/search/'+document.forms['vsearch'].elements['expr'].value,'_self')">
+  <input name="expr" id="expr" value="Roberto" required/>
+  <input type="submit" value="search"/>
+</form>
+</p>
+
+<h3>Zonas</h3>
+<p>
+
+   <a href="/zonas">List all</a>
+</p>
+<p>
+
+   <a href="/zonas_viajantes">Listar QV por zona</a>
+</p>
+<p>Get zona info:
+<form name="zid" action="javascript:window.open('/zonas/'+document.forms['zid'].elements['id'].value,'_self')">
+   Zona Id:<input value="z2" name="id" type="string" min="2"/><input type="submit" value="get"/>
+</form>
+</p>
+
+<h3>Paragens</h3>
+<p>
+   <a href="/paragens">List all</a>
+</p>
+
+<p>Get paragem info:
+<form name="pid" action="javascript:window.open('/paragens/'+document.forms['pid'].elements['id'].value,'_self')">
+   Paragem Id:<input value="Bolhao" name="id" type="string" min="1"/><input type="submit" value="get"/>
+</form>
+</p>
+
+<h3>Linhas</h3>
+<p>
+   <a href="/linhas">List all</a>
+</p>
+
+<p>Get linha info:
+    <form name="lid" action="javascript:window.open('/linhas/'+document.forms['lid'].elements['id'].value,'_self')">
+       Linha Id:<input value="A" name="id" type="string" min="1"/><input type="submit" value="get"/>
+    </form>
+    </p>
+
+
+<p>Procurar viajantes que têm acesso à seguinte linha:
+<form name="lsearch" action="javascript:window.open('/linhas/search/'+document.forms['lsearch'].elements['expr'].value,'_self')">
+  <input name="expr" id="expr" value="A" required/>
+  <input type="submit" value="search"/>
+</form>
+</p>
+
+<h3>Veiculos</h3>
+<p>
+   <a href="/veiculos">List all</a>
+</p>
+
+<p>Get veiculo info:
+    <form name="vcid" action="javascript:window.open('/veiculos/'+document.forms['vcid'].elements['id'].value,'_self')">
+       Veiculo Id:<input value="1" name="id" type="number" min="1"/><input type="submit" value="get"/>
+    </form>
+    </p>
+
+
+{% endblock %}
